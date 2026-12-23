@@ -3,11 +3,14 @@
   import config from '../config/app.config';
   import logo from '../branding/logo.svg';
   import { languages, pickLanguage, translate } from './lib/i18n';
+  import { applyTheme, type Theme } from './lib/theme';
 
   let lang = $state(pickLanguage(navigator.languages, config.defaultLanguage));
   let status = $state('checking');
+  let theme = $state<Theme>('system');
 
   $effect(() => { document.documentElement.lang = lang; });
+  $effect(() => applyTheme(theme));
 
   onMount(async () => {
     try {
@@ -19,11 +22,9 @@
       status = 'offline';
     }
   });
-
-  const { brand, accent, background, text } = config.colors;
 </script>
 
-<main style="--brand:{brand};--accent:{accent};--bg:{background};--text:{text}">
+<main>
   <img src={logo} alt="" width="96" height="96">
   <h1>{config.name}</h1>
   <p>{translate(lang, 'ready')}</p>
@@ -33,15 +34,15 @@
       <button class={{ active: code === lang }} onclick={() => (lang = code)}>{messages._name}</button>
     {/each}
   </nav>
+  <nav>
+    {#each ['system', 'light', 'dark'] as const as option (option)}
+      <button class={{ active: option === theme }} onclick={() => (theme = option)}>{translate(lang, option)}</button>
+    {/each}
+  </nav>
 </main>
 
 <style>
-  :global(body) { margin: 0; }
-  main { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 8px;
-    background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+  main { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 8px; }
   h1, p { margin: 0; }
   nav { display: flex; gap: 8px; margin-top: 16px; }
-  button { font: inherit; padding: 8px 16px; border-radius: 99px; border: 2px solid var(--brand);
-    background: none; color: inherit; cursor: pointer; transition: background .25s, color .25s; }
-  button.active { background: var(--brand); color: var(--accent); }
 </style>

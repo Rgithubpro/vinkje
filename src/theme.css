@@ -1,0 +1,12 @@
+:root {
+  --bg: var(--brand-background); --ink: var(--brand-text); --card: #fff; --line: #e2e0d3;
+  --brand: var(--brand-brand); --accent: var(--brand-accent); color-scheme: light;
+}
+:root[data-theme='dark'] { --bg: #0c1c15; --ink: #eef3e6; --card: #142b21; --line: #23402f; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; padding: 8px 16px; border-radius: 99px;
+  border: 2px solid var(--line); background: none; transition: background .25s, color .25s, transform .15s; }
+button:active { transform: scale(.97); }
+button.active { background: var(--brand); border-color: var(--brand); color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

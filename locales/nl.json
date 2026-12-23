@@ -1,1 +1,11 @@
-{ "_name": "Nederlands", "ready": "Je app draait.", "database": "Database", "checking": "controleren…", "online": "verbonden", "offline": "niet bereikbaar" }
+{
+  "_name": "Nederlands",
+  "ready": "Je app draait.",
+  "database": "Database",
+  "checking": "controleren…",
+  "online": "verbonden",
+  "offline": "niet bereikbaar",
+  "system": "Automatisch",
+  "light": "Licht",
+  "dark": "Donker"
+}

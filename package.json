@@ -14,10 +14,14 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
     "db:start": "supabase start",
-    "db:stop": "supabase stop"
+    "db:stop": "supabase stop",
+    "icons": "node scripts/icons.ts",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "sharp": "^0.35.6",
     "supabase": "^3.8.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",

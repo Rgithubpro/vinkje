@@ -1,1 +1,11 @@
-{ "_name": "English", "ready": "Your app is running.", "database": "Database", "checking": "checking…", "online": "connected", "offline": "not reachable" }
+{
+  "_name": "English",
+  "ready": "Your app is running.",
+  "database": "Database",
+  "checking": "checking…",
+  "online": "connected",
+  "offline": "not reachable",
+  "system": "Automatic",
+  "light": "Light",
+  "dark": "Dark"
+}
