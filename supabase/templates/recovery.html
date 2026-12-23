@@ -1,0 +1,10 @@
+{{ $d := eq (printf "%v" .Data.theme) "dark" }}<div style="background:{{ if $d }}#0C1C15{{ else }}#F6F4EC{{ end }};padding:32px 16px;font-family:Arial,sans-serif;color:{{ if $d }}#EEF3E6{{ else }}#10261D{{ end }}">
+<div style="max-width:420px;margin:0 auto;background:{{ if $d }}#142B21;{{ else }}#fff;{{ end }}border-radius:20px;padding:32px;text-align:center">
+<img src="{{ .SiteURL }}/icons/icon-192.png" width="64" height="64" alt="Vinkje" style="display:block;margin:0 auto 18px">
+{{ if eq .Data.language "nl" }}<h1 style="margin:0 0 10px;font-size:22px">Nieuw wachtwoord</h1><p style="margin:0 0 24px;line-height:1.5">Kies met de knop hieronder een nieuw wachtwoord.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#14503C;color:#C6F24E;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:99px">Wachtwoord kiezen</a>
+<p style="margin:24px 0 0;font-size:13px;color:{{ if $d }}#9DB3A6{{ else }}#5D7268{{ end }}">Heb je dit niet aangevraagd? Dan kun je deze mail negeren.</p>
+{{ else }}<h1 style="margin:0 0 10px;font-size:22px">New password</h1><p style="margin:0 0 24px;line-height:1.5">Use the button below to choose a new password.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#14503C;color:#C6F24E;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:99px">Choose a password</a>
+<p style="margin:24px 0 0;font-size:13px;color:{{ if $d }}#9DB3A6{{ else }}#5D7268{{ end }}">Didn’t ask for this? You can ignore this email.</p>{{ end }}
+</div></div>
